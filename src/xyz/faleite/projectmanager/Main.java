@@ -12,5 +12,7 @@ public class Main {
         ConfigLoader configLoader = new ConfigLoader("config.properties");
         logger.info(configLoader.getProperty("app.name"));
         logger.info(configLoader.getProperty("app.version"));
+        logger.info("Server port {}", configLoader.getInt("server.port"));
+        logger.info("Debug value is {}", configLoader.getBoolean("app.debug", true));
     }
 }

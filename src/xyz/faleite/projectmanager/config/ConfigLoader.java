@@ -28,4 +28,56 @@ public class ConfigLoader {
     public String getProperty(String key, String defaultValue) {
         return properties.getProperty(key, defaultValue);
     }
+
+    public int getInt(String key) {
+        String value = getProperty(key);
+        if (value == null) {
+            throw new IllegalArgumentException("Missing required property: " + key);
+        }
+        return parseInt(key, value);
+    }
+
+    public int getInt(String key, int defaultValue) {
+        String value = getProperty(key);
+        if (value == null) {
+            return defaultValue;
+        }
+        return parseInt(key, value);
+    }
+
+     public boolean getBoolean(String key) {
+        String value = getProperty(key);
+        if (value == null) {
+            throw new IllegalArgumentException("Missing required property: " + key);
+        }
+        return parseBoolean(key, value);
+    }
+
+    public boolean getBoolean(String key, boolean defaultValue) {
+        String value = getProperty(key);
+        if (value == null) {
+            return defaultValue;
+        }
+        return parseBoolean(key, value);
+    }
+
+    private int parseInt(String key, String value) {
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Invalid integer value for property: " + key, e);
+        }
+    }
+
+    private boolean parseBoolean(String key, String value) {
+
+        if (value.equalsIgnoreCase("true")) {
+            return true;
+        }
+        if (value.equalsIgnoreCase("false")) {
+            return false;
+        }
+
+        throw new IllegalArgumentException("Invalid boolean value for property: " + key);
+    }
 }
