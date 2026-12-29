@@ -10,3 +10,10 @@ echo "Compilation successful!"
 
 echo "Starting application..."
 java -cp "bin/:libs/*" xyz.faleite.projectmanager.Main
+
+#find tests -name "*.java" > test-bin/test-sources.txt
+#javac -d test-bin/ -cp "bin:libs/*" @test-bin/test-sources.txt
+
+#java -cp "bin:test-bin:libs/*" \
+#    org.junit.platform.console.ConsoleLauncher \
+#    execute --scan-class-path

@@ -1,0 +1,2 @@
+tests/xyz/faleite/projectmanager/config/CalculatorTest.java
+tests/xyz/faleite/projectmanager/config/ConfigLoaderTest.java
